@@ -15,3 +15,11 @@ jobs:
         run: python -m pip install platformio
       - name: Bygg NerdMiner för Super Mini
         run: pio run -e ESP32-S3-SuperMini-OLED
+      - name: Spara firmware för nedladdning
+        uses: actions/upload-artifact@v4
+        with:
+          name: NerdMiner-SuperMini
+          path: |
+            firmware/**/*.bin
+            .pio/build/ESP32-S3-SuperMini-OLED/*.bin
+          if-no-files-found: error
